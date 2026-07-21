@@ -1,0 +1,53 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SentinelPbx.Service", "src\SentinelPbx.Service\SentinelPbx.Service.csproj", "{1B2E3C4D-0000-4000-9000-1234567890AB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_verify", "_verify", "{DB644DC3-9B9E-BC61-6FE3-4B42A487E924}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PathResolverCheck", "_verify\PathResolverCheck.csproj", "{753CC345-BAA0-4858-BB1B-8D3FC2420937}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|x64.Build.0 = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Debug|x86.Build.0 = Debug|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|x64.ActiveCfg = Release|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|x64.Build.0 = Release|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|x86.ActiveCfg = Release|Any CPU
+		{1B2E3C4D-0000-4000-9000-1234567890AB}.Release|x86.Build.0 = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|x64.Build.0 = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Debug|x86.Build.0 = Debug|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|Any CPU.Build.0 = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|x64.ActiveCfg = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|x64.Build.0 = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|x86.ActiveCfg = Release|Any CPU
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{753CC345-BAA0-4858-BB1B-8D3FC2420937} = {DB644DC3-9B9E-BC61-6FE3-4B42A487E924}
+	EndGlobalSection
+EndGlobal

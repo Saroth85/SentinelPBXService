@@ -1,0 +1,7 @@
+bin/
+obj/
+build/
+__pycache__/
+data/asterisk-logs/*
+!data/asterisk-logs/.gitkeep
+tools/kb-indexer/kb.json

@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Avvia infrastruttura (Docker)",
+      "type": "shell",
+      "command": "docker compose up -d"
+    },
+    {
+      "label": "2. Scarica modelli Ollama",
+      "type": "shell",
+      "command": "docker exec sentinel-ollama ollama pull qwen3:8b && docker exec sentinel-ollama ollama pull nomic-embed-text"
+    },
+    {
+      "label": "3. Costruisci Knowledge Base (Python)",
+      "type": "shell",
+      "command": "python tools/kb-indexer/build_kb.py"
+    },
+    {
+      "label": "4. Avvia servizio SentinelPBX (.NET)",
+      "type": "shell",
+      "command": "dotnet run --project src/SentinelPbx.Service",
+      "isBackground": true
+    },
+    {
+      "label": "5. Traffico SIPp (20 chiamate ok)",
+      "type": "shell",
+      "command": "docker compose run --rm sipp -sn uac 172.28.0.10:5060 -s service -m 20 -r 2"
+    },
+    {
+      "label": "6. Traffico SIPp (chiamate verso endpoint guasto)",
+      "type": "shell",
+      "command": "docker compose run --rm sipp -sn uac 172.28.0.10:5060 -s 6003 -m 5 -r 1"
+    }
+  ]
+}

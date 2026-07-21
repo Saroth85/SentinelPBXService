@@ -1,0 +1,62 @@
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: sentinel-asterisk
+    restart: unless-stopped
+    networks:
+      sentinel:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "5060:5060/udp"                 # SIP
+      - "8088:8088"                     # HTTP / ARI
+      - "10000-10100:10000-10100/udp"   # RTP
+    volumes:
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf
+      - ./asterisk/ari.conf:/etc/asterisk/ari.conf
+      - ./asterisk/http.conf:/etc/asterisk/http.conf
+      - ./asterisk/rtp.conf:/etc/asterisk/rtp.conf
+      - ./asterisk/cdr.conf:/etc/asterisk/cdr.conf
+      - ./asterisk/cdr_csv.conf:/etc/asterisk/cdr_csv.conf
+      - ./asterisk/logger.conf:/etc/asterisk/logger.conf
+      - ./data/asterisk-logs:/var/log/asterisk
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sentinel-ollama
+    restart: unless-stopped
+    networks: [sentinel]
+    ports:
+      - "11434:11434"
+    environment:
+      # Context di default: qwen3:4b viene caricato con 8k invece dei 4k standard.
+      # Necessario per far stare bundle incidenti + risposta JSON senza troncamenti.
+      OLLAMA_CONTEXT_LENGTH: "8192"
+    volumes:
+      - ollama-models:/root/.ollama
+    # GPU opzionale (decommentare su host con NVIDIA Container Toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Generatore di traffico SIP: parte solo su richiesta (profilo "traffic")
+  # es: docker compose run --rm sipp -sn uac 172.28.0.10:5060 -s service -m 20 -r 2
+  sipp:
+    build: ./sipp
+    profiles: ["traffic"]
+    networks:
+      sentinel:
+        ipv4_address: 172.28.0.50
+
+networks:
+  sentinel:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  ollama-models:
